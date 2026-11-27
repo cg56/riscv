@@ -3,7 +3,7 @@
   "ip_inst": {
     "xci_name": "mig",
     "component_reference": "xilinx.com:ip:mig_7series:4.2",
-    "ip_revision": "1",
+    "ip_revision": "3",
     "gen_directory": "../../../../risc-v.gen/sources_1/ip/mig",
     "parameters": {
       "component_parameters": {
@@ -1163,71 +1163,70 @@
         "C7_POLARITY": [ { "value": "ACTIVE_LOW", "resolve_type": "generated", "usage": "all" } ]
       },
       "project_parameters": {
-        "ARCHITECTURE": [ { "value": "artix7" } ],
-        "BASE_BOARD_PART": [ { "value": "" } ],
-        "BOARD_CONNECTIONS": [ { "value": "" } ],
-        "DEVICE": [ { "value": "xc7a100t" } ],
-        "PACKAGE": [ { "value": "csg324" } ],
-        "PREFHDL": [ { "value": "VERILOG" } ],
-        "SILICON_REVISION": [ { "value": "" } ],
-        "SIMULATOR_LANGUAGE": [ { "value": "MIXED" } ],
-        "SPEEDGRADE": [ { "value": "-1" } ],
-        "STATIC_POWER": [ { "value": "" } ],
-        "TEMPERATURE_GRADE": [ { "value": "" } ],
-        "USE_RDI_CUSTOMIZATION": [ { "value": "TRUE" } ],
-        "USE_RDI_GENERATION": [ { "value": "TRUE" } ]
+        "ARCHITECTURE": [ { "value": "artix7", "resolve_type": "generated", "usage": "all" } ],
+        "BASE_BOARD_PART": [ { "value": "", "resolve_type": "generated", "usage": "all" } ],
+        "BOARD_CONNECTIONS": [ { "value": "", "resolve_type": "generated", "usage": "all" } ],
+        "DEVICE": [ { "value": "xc7a100t", "resolve_type": "generated", "usage": "all" } ],
+        "PACKAGE": [ { "value": "csg324", "resolve_type": "generated", "usage": "all" } ],
+        "PREFHDL": [ { "value": "VERILOG", "resolve_type": "generated", "usage": "all" } ],
+        "SILICON_REVISION": [ { "value": "", "resolve_type": "generated", "usage": "all" } ],
+        "SIMULATOR_LANGUAGE": [ { "value": "MIXED", "resolve_type": "generated", "usage": "all" } ],
+        "SPEEDGRADE": [ { "value": "-1", "resolve_type": "generated", "usage": "all" } ],
+        "STATIC_POWER": [ { "value": "", "resolve_type": "generated", "usage": "all" } ],
+        "TEMPERATURE_GRADE": [ { "value": "", "resolve_type": "generated", "usage": "all" } ]
       },
       "runtime_parameters": {
         "IPCONTEXT": [ { "value": "IP_Flow" } ],
-        "IPREVISION": [ { "value": "1" } ],
+        "IPREVISION": [ { "value": "3" } ],
         "MANAGED": [ { "value": "TRUE" } ],
         "OUTPUTDIR": [ { "value": "../../../../risc-v.gen/sources_1/ip/mig" } ],
         "SELECTEDSIMMODEL": [ { "value": "" } ],
         "SHAREDDIR": [ { "value": "." } ],
-        "SWVERSION": [ { "value": "2022.2" } ],
+        "SWPRODUCT": [ { "value": "Vivado" } ],
+        "SWVERSION": [ { "value": "2026.2" } ],
         "SYNTHESISFLOW": [ { "value": "OUT_OF_CONTEXT" } ]
       }
     },
     "boundary": {
       "ports": {
         "sys_rst": [ { "direction": "in" } ],
-        "ddr2_dq": [ { "direction": "inout", "size_left": "15", "size_right": "0", "display_name": "Data", "description": "Data" } ],
-        "ddr2_dqs_p": [ { "direction": "inout", "size_left": "1", "size_right": "0", "display_name": "Data Strobe", "description": "Data Strobe" } ],
-        "ddr2_dqs_n": [ { "direction": "inout", "size_left": "1", "size_right": "0", "display_name": "Data Strobe", "description": "Data Strobe" } ],
-        "ddr2_addr": [ { "direction": "out", "size_left": "12", "size_right": "0", "display_name": "Address", "description": "Address" } ],
-        "ddr2_ba": [ { "direction": "out", "size_left": "2", "size_right": "0", "display_name": "Bank Address", "description": "Bank Address" } ],
-        "ddr2_ras_n": [ { "direction": "out", "display_name": "row address strobe", "description": "row address strobe" } ],
-        "ddr2_cas_n": [ { "direction": "out", "display_name": "column address strobe", "description": "column address strobe" } ],
-        "ddr2_we_n": [ { "direction": "out", "display_name": "write enable", "description": "write enable" } ],
-        "ddr2_ck_p": [ { "direction": "out", "size_left": "0", "size_right": "0", "display_name": "clock to memory device", "description": "clock to memory device" } ],
-        "ddr2_ck_n": [ { "direction": "out", "size_left": "0", "size_right": "0", "display_name": "clock to memory device", "description": "clock to memory device" } ],
-        "ddr2_cke": [ { "direction": "out", "size_left": "0", "size_right": "0", "display_name": "clock enable", "description": "clock enable" } ],
-        "ddr2_cs_n": [ { "direction": "out", "size_left": "0", "size_right": "0", "display_name": "chip select", "description": "chip select" } ],
-        "ddr2_dm": [ { "direction": "out", "size_left": "1", "size_right": "0", "display_name": "data mask", "description": "data mask" } ],
-        "ddr2_odt": [ { "direction": "out", "size_left": "0", "size_right": "0", "display_name": "on die termination", "description": "on die termination" } ],
-        "app_addr": [ { "direction": "in", "size_left": "7", "size_right": "0" } ],
-        "app_cmd": [ { "direction": "in", "size_left": "2", "size_right": "0" } ],
-        "app_en": [ { "direction": "in" } ],
-        "app_wdf_data": [ { "direction": "in", "size_left": "31", "size_right": "0" } ],
-        "app_wdf_end": [ { "direction": "in" } ],
-        "app_wdf_mask": [ { "direction": "in", "size_left": "3", "size_right": "0" } ],
-        "app_wdf_wren": [ { "direction": "in" } ],
+        "ddr2_dq": [ { "direction": "inout", "size_left": "15", "size_right": "0" } ],
+        "ddr2_dqs_p": [ { "direction": "inout", "size_left": "1", "size_right": "0" } ],
+        "ddr2_dqs_n": [ { "direction": "inout", "size_left": "1", "size_right": "0" } ],
+        "ddr2_addr": [ { "direction": "out", "size_left": "12", "size_right": "0" } ],
+        "ddr2_ba": [ { "direction": "out", "size_left": "2", "size_right": "0" } ],
+        "ddr2_ras_n": [ { "direction": "out" } ],
+        "ddr2_cas_n": [ { "direction": "out" } ],
+        "ddr2_we_n": [ { "direction": "out" } ],
+        "ddr2_ck_p": [ { "direction": "out", "size_left": "0", "size_right": "0" } ],
+        "ddr2_ck_n": [ { "direction": "out", "size_left": "0", "size_right": "0" } ],
+        "ddr2_cke": [ { "direction": "out", "size_left": "0", "size_right": "0" } ],
+        "ddr2_cs_n": [ { "direction": "out", "size_left": "0", "size_right": "0" } ],
+        "ddr2_dm": [ { "direction": "out", "size_left": "1", "size_right": "0" } ],
+        "ddr2_odt": [ { "direction": "out", "size_left": "0", "size_right": "0" } ],
+        "app_addr": [ { "direction": "in", "size_left": "7", "size_right": "0", "driver_value": "0" } ],
+        "app_cmd": [ { "direction": "in", "size_left": "2", "size_right": "0", "driver_value": "0" } ],
+        "app_en": [ { "direction": "in", "driver_value": "0" } ],
+        "app_wdf_data": [ { "direction": "in", "size_left": "31", "size_right": "0", "driver_value": "0" } ],
+        "app_wdf_end": [ { "direction": "in", "driver_value": "0" } ],
+        "app_wdf_mask": [ { "direction": "in", "size_left": "3", "size_right": "0", "driver_value": "0" } ],
+        "app_wdf_wren": [ { "direction": "in", "driver_value": "0" } ],
         "app_rd_data": [ { "direction": "out", "size_left": "31", "size_right": "0" } ],
         "app_rd_data_end": [ { "direction": "out" } ],
         "app_rd_data_valid": [ { "direction": "out" } ],
         "app_rdy": [ { "direction": "out" } ],
         "app_wdf_rdy": [ { "direction": "out" } ],
-        "app_sr_req": [ { "direction": "in" } ],
+        "app_sr_req": [ { "direction": "in", "driver_value": "0" } ],
         "app_sr_active": [ { "direction": "out" } ],
-        "app_ref_req": [ { "direction": "in" } ],
+        "app_ref_req": [ { "direction": "in", "driver_value": "0" } ],
         "app_ref_ack": [ { "direction": "out" } ],
-        "app_zq_req": [ { "direction": "in" } ],
+        "app_zq_req": [ { "direction": "in", "driver_value": "0" } ],
         "app_zq_ack": [ { "direction": "out" } ],
         "ui_clk_sync_rst": [ { "direction": "out" } ],
         "ui_clk": [ { "direction": "out" } ],
-        "sys_clk_i": [ { "direction": "in", "display_name": "Clock P", "description": "Clock P" } ],
+        "sys_clk_i": [ { "direction": "in", "driver_value": "0" } ],
         "init_calib_complete": [ { "direction": "out" } ],
-        "aresetn": [ { "direction": "in" } ]
+        "aresetn": [ { "direction": "in", "driver_value": "0" } ]
       },
       "interfaces": {
         "SYSTEM_RESET": {
@@ -1264,20 +1263,20 @@
             "CAS_WRITE_LATENCY": [ { "value": "11", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ]
           },
           "port_maps": {
-            "DQ": [ { "physical_name": "ddr2_dq" } ],
-            "DQS_P": [ { "physical_name": "ddr2_dqs_p" } ],
-            "DQS_N": [ { "physical_name": "ddr2_dqs_n" } ],
             "ADDR": [ { "physical_name": "ddr2_addr" } ],
             "BA": [ { "physical_name": "ddr2_ba" } ],
-            "RAS_N": [ { "physical_name": "ddr2_ras_n" } ],
             "CAS_N": [ { "physical_name": "ddr2_cas_n" } ],
-            "WE_N": [ { "physical_name": "ddr2_we_n" } ],
-            "CK_P": [ { "physical_name": "ddr2_ck_p" } ],
-            "CK_N": [ { "physical_name": "ddr2_ck_n" } ],
             "CKE": [ { "physical_name": "ddr2_cke" } ],
+            "CK_N": [ { "physical_name": "ddr2_ck_n" } ],
+            "CK_P": [ { "physical_name": "ddr2_ck_p" } ],
             "CS_N": [ { "physical_name": "ddr2_cs_n" } ],
             "DM": [ { "physical_name": "ddr2_dm" } ],
-            "ODT": [ { "physical_name": "ddr2_odt" } ]
+            "DQ": [ { "physical_name": "ddr2_dq" } ],
+            "DQS_N": [ { "physical_name": "ddr2_dqs_n" } ],
+            "DQS_P": [ { "physical_name": "ddr2_dqs_p" } ],
+            "ODT": [ { "physical_name": "ddr2_odt" } ],
+            "RAS_N": [ { "physical_name": "ddr2_ras_n" } ],
+            "WE_N": [ { "physical_name": "ddr2_we_n" } ]
           }
         },
         "RESET": {
@@ -1471,7 +1470,7 @@
             "INSERT_VIP": [ { "value": "0", "value_src": "user", "resolve_type": "user", "format": "long", "usage": "simulation.rtl", "is_ips_inferred": true, "is_static_object": false } ]
           },
           "port_maps": {
-            "ARESETN": [ { "physical_name": "aresetn" } ]
+            "RST": [ { "physical_name": "aresetn" } ]
           }
         },
         "C0_ARESETN": {
@@ -1548,5 +1547,6 @@
         }
       }
     }
-  }
+  },
+  "checksum": "7cb9f353"
 }
