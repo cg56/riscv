@@ -1,5 +1,5 @@
-BIN := /usr/bin/riscv64-unknown-elf-
-CFLAGS := -Os -march=rv32ima -mabi=ilp32 -static -static-libgcc -fno-stack-protector -fdata-sections -ffunction-sections -Wno-address-of-packed-member
+BIN := /home/colm/projects/riscv-tools/bin/riscv64-unknown-elf-
+CFLAGS := -Os -march=rv32ima_zicsr -mabi=ilp32 -static -static-libgcc -fno-stack-protector -fdata-sections -ffunction-sections -Wno-address-of-packed-member
 
 all:    bootrom.b64 bin2rom sim
 	#./bin2rom bootrom.bin

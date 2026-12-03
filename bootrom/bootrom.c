@@ -30,9 +30,9 @@
 
 //#define DEBUG
 
-typedef int bool;
-#define false   0
-#define true    1
+//typedef int bool;
+//#define false   0
+//#define true    1
 
 #define SECTOR_SIZE	512
 
@@ -116,7 +116,8 @@ volatile unsigned char  *spiZero     = (unsigned char  *)0x12000003;
 volatile unsigned short *spiDivisor  = (unsigned short *)0x12000004;
 volatile unsigned short *spiCrc      = (unsigned short *)0x12000006;
 volatile unsigned int   *spiWord     = (unsigned int   *)0x12000008;
-volatile unsigned char  *switches    = (unsigned char  *)0x13000008;
+volatile unsigned char  *switches    = (unsigned char  *)0x13000000;
+volatile unsigned char  *leds        = (unsigned char  *)0x14000000;
 
 unsigned char *memory = (unsigned char *)0x80000000;
 #endif
@@ -953,7 +954,7 @@ static void bootFromCard()
 {
     struct CardInfo cinfo;
 
-    printStr("Booting");
+    printStr("Booting from SD card");
 
 	initSpi();
 	loadFat(&cinfo);
@@ -964,13 +965,101 @@ static void bootFromCard()
 
 //-----------------------------------------------------------------------------
 //
-// Load the code to be executed from the serial port.
+// Wait for and reads a character from the UART serial port.
+//
+//-----------------------------------------------------------------------------
+
+static unsigned char readChar()
+{
+    while ((*uartCtrl & 0x01) == 0)
+        ;
+
+    return *uartData;
+}
+
+
+//-----------------------------------------------------------------------------
+//
+// Load the code to be executed from the serial port using XMODEM protocol.
+//
+//-----------------------------------------------------------------------------
+
+static void transferSerialPackets(unsigned char ch)
+{
+    const unsigned char SOH = 0x01;  // Start of heading
+    const unsigned char EOT = 0x04;  // End of transmission
+    const unsigned char ACK = 0x06;  // Acknowledge
+    const unsigned char NAK = 0x15;  // Negative acknowledge
+
+    unsigned char *ptr = memory;
+    unsigned char status = 0;
+
+    // Wait for the first character in the packet. Should be an SOH or EOT.
+
+    while (1) {
+        //*leds = ch;
+
+        switch (ch) {
+        case EOT:
+            status |= 0x02; *leds = status;
+            printChar(ACK);
+            return;
+        case SOH:
+            status |= 0x04; *leds = status;
+            readChar(); // Skip the block number
+            readChar();
+            status |= 0x08; *leds = status;
+
+            for (int i = 0; i < 128; ++i)
+                *ptr++ = readChar();
+
+            status |= 0x10; *leds = status;
+            readChar(); // Skip the checksum
+            printChar(ACK);
+            status |= 0x20; *leds = status;
+            break;
+        default:
+            status |= 0x80; *leds = status;
+            error("Unknown packet header");
+            break;
+        }
+
+        ch = readChar();
+    }
+}
+
+
+//-----------------------------------------------------------------------------
+//
+// Load the code to be executed from the serial port using XMODEM protocol.
 //
 //-----------------------------------------------------------------------------
 
 static void bootFromSerial()
 {
-    error("not yet implemented");
+    const unsigned char SOH = 0x01;  // Start of heading
+    const unsigned char NAK = 0x15;  // Negative acknowledge
+
+    printStr("Booting from serial port");
+
+    // Repeatedly send the initial NAK and wait for the first packet
+
+    unsigned char ch;
+
+    while (1) {
+        printChar(NAK);
+
+        for (int j = 0; j < 10; ++j) {
+            *leds = j & 1;  // Flash the first led
+
+            for (int i = 0; i < 1000000; ++i) {
+                if ((*uartCtrl & 0x01) && ((ch = *uartData) == SOH)) {
+                    transferSerialPackets(ch);
+                    return;
+                }
+            }
+        }
+    }
 }
 
 
@@ -980,7 +1069,8 @@ static void bootFromSerial()
 //
 //-----------------------------------------------------------------------------
 
-__attribute__((optimize("O0"))) static void performanceTest()
+__attribute__((optimize("O0")))
+static void performanceTest()
 {
     printStr("Measuring performance\r\n");
 
@@ -1045,7 +1135,7 @@ static void memoryTest()
 
 int main()
 {
-    printStr("RISC-V by Colm Gavin\r\n");
+    printStr("\r\nRISC-V by Colm Gavin\r\n");
 
     switch (*switches & 0x03)
     {
