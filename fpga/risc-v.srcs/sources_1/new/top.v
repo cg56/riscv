@@ -239,7 +239,7 @@ module top(
     wire sw_enable;
     wire sw_complete;
     
-    switches swit(
+    switches switches1(
         .switches(SW[7:0]),
         .clock(clk_100mhz),
         .data_io(data_io),
@@ -248,6 +248,19 @@ module top(
         .complete(sw_complete)
     );
     
+    // Memory-map some of the LEDs
+    
+    wire led_enable;
+    wire led_complete;
+    
+    leds leds1(
+        .leds(LED[15:8]),
+        .clock(clk_100mhz),
+        .data_io(data_io),
+        .enable(led_enable),
+        .write(write),
+        .complete(led_complete)
+    );
     // Address decoder
     
     address_decoder adec(
@@ -257,10 +270,11 @@ module top(
         .uart_enable(uart_enable),
         .clint_enable(clint_enable),
         .spi_enable(spi_enable),
-        .sw_enable(sw_enable)
+        .sw_enable(sw_enable),
+        .led_enable(led_enable)
     );
     
-    wire complete = cache_complete | rom_complete | uart_complete | clint_complete | spi_complete | sw_complete;
+    wire complete = cache_complete | rom_complete | uart_complete | clint_complete | spi_complete | sw_complete | led_complete;
 
     // The CPU itself
     

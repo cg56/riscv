@@ -16,7 +16,10 @@
 //
 //////////////////////////////////////////////////////////////////////////////////
 
-module uart(
+module uart #(
+    parameter CLK_FREQ = 100_000_000,
+    parameter BAUD     = 115_200
+)(
     input clk,              // 100Mhz clock
     input reset,            // Active high reset
     input[7:0] address,
@@ -29,6 +32,8 @@ module uart(
     output reg rxd_out      // Serial output from the uart
     );
 
+    localparam CLKS_PER_BIT = CLK_FREQ / BAUD;
+    
     reg[31:0] data_out;
     assign data_io = (read & enable) ? data_out : 32'bZ;
     
@@ -85,8 +90,8 @@ module uart(
                 complete <= 0;
             end
             
-            tx_divisor <= tx_divisor + 1;   // Count from 0 to 10415 (10416 counts) 
-            if (tx_divisor == 10415) begin  // 10415 = 9,600 baud
+            tx_divisor <= tx_divisor + 1; 
+            if (tx_divisor == CLKS_PER_BIT-1) begin
                 tx_divisor <= 0;            // Restart the counter
                 
                 if (tsr == 0) begin         // Tsr will be zero when the stop bit has shifted out
@@ -101,7 +106,7 @@ module uart(
             end
             
             rx_divisor <= rx_divisor + 1;
-            if (rx_divisor == 2603) begin   // 2604 clock cycles = 4 samples/bit at 9600 baud
+            if (rx_divisor == CLKS_PER_BIT/4-1) begin   // 4 samples/bit
                 rx_divisor <= 0;
                 
                 if (rx_count == 0) begin
